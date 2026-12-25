@@ -1,11 +1,11 @@
 <?php
 
-use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Http\Request;
+use App\Http\Middleware\EnsureUserHasRole;
+use App\Http\Middleware\EnsureFranchiseAccess;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -21,10 +21,13 @@ return Application::configure(basePath: dirname(__DIR__))
         // 2. middleware groups bundles multiple middleware under one key
         // 3. Assigning Middleware to routes - you can attach middleware directly in routes/web.php or routes/web.php using it's class name or registred aliases.
 
-        //     $middleware->web(append: [
-        //     HandleInertiaRequests::class,
-        //     AddLinkHeadersForPreloadedAssets::class,
-        // ]);
+        // Enable Laravel Sanctum SPA authentication.
+        $middleware->statefulApi();
+
+        $middleware->alias([
+            'role' => EnsureUserHasRole::class,
+            'franchise.owner' => EnsureFranchiseAccess::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
