@@ -1,6 +1,6 @@
 
 import { useRef } from 'react';
-import { franchiseCategories } from '../../data/franchiseCategories';
+import { franchiseCategories } from '../data/franchiseCategories';
 
 export default function CategorySection({ onApply }) {
     const scrollRef = useRef(null);

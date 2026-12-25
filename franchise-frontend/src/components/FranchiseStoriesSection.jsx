@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { franchiseStories } from '../../data/franchiseStories';
+import { franchiseStories } from '../data/franchiseStories';
 
 export default function FranchiseStoriesSection() {
     const trackRef = useRef(null);

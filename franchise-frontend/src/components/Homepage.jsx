@@ -3,8 +3,8 @@ import { useCallback, useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ApplicationModal from '../components/franchise/ApplicationModal';
-import CategorySection from '../components/franchise/CategorySection';
-import FranchiseStoriesSection from '../components/franchise/FranchiseStoriesSection';
+import CategorySection from './CategorySection';
+import FranchiseStoriesSection from './FranchiseStoriesSection';
 
 import '../App.css';
 

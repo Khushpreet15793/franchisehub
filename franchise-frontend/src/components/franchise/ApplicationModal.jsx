@@ -1,8 +1,6 @@
-
 import { useEffect, useState } from 'react';
 import { franchiseCategories } from '../../data/franchiseCategories';
-
-const API_URL = import.meta.env.VITE_API_BASE_URL;
+import { apiRequest } from '../services/api';
 
 const createInitialForm = (category = '') => ({
     emailId: '',
@@ -86,42 +84,31 @@ export default function ApplicationModal({
         setSubmitError('');
 
         try {
-            const response = await fetch(
-                `http://127.0.0.1:8000/api/franchise-applications`,
-                {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        Accept: 'application/json',
-                    },
-                    body: JSON.stringify(formData),
-                }
-            );
+            await apiRequest('/franchise-applications', {
+                method: 'POST',
+                body: JSON.stringify(formData),
+            });
 
-            const result = await response.json();
+            setSubmitted(true);
 
-            if (!response.ok) {
-                if (response.status === 422) {
-                    const validationMessages = Object.values(
-                        result.errors || {}
-                    ).flat();
+        } catch (error) {
+            // Display Laravel validation errors.
+            if (error.validationErrors) {
+                const validationMessages = Object.values(
+                    error.validationErrors
+                ).flat();
 
-                    throw new Error(
-                        validationMessages.join(' ') ||
-                        'Please check the submitted information.'
-                    );
-                }
-
-                throw new Error(
-                    result.message || 'Unable to submit your application.'
+                setSubmitError(
+                    validationMessages.join(' ') ||
+                    'Please check the submitted information.'
+                );
+            } else {
+                setSubmitError(
+                    error.message ||
+                    'Something went wrong. Please try again.'
                 );
             }
 
-            setSubmitted(true);
-        } catch (error) {
-            setSubmitError(
-                error.message || 'Something went wrong. Please try again.'
-            );
         } finally {
             setIsSubmitting(false);
         }
